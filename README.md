@@ -74,7 +74,7 @@ npm run build:electron
 │   ├── fileParser.ts       # PDF/DOCX 文本提取
 │   ├── storageService.ts   # 存档管理（localforage）
 │   └── themeService.ts     # 主题导入/导出
-├── components/
+├── components/（网盘）
 │   ├── TitleScreen.tsx     # 主菜单（带 AI 生成子菜单）
 │   ├── UploadScreen.tsx    # 文件上传 + 进度条
 │   ├── GameScreen.tsx      # 游戏界面（对话 + Q&A + 习题 + 日后谈）
@@ -83,7 +83,7 @@ npm run build:electron
 │   ├── Live2DViewer.tsx    # Live2D 模型预览
 │   ├── BackgroundUploader.tsx # 自定义背景上传
 │   ├── BGMPlayer.tsx       # 背景音乐
-│   └── BackgroundVideo.tsx # 视频背景
+│   └── BackgroundVideo.tsx # 视频背景（网盘）
 ├── public/
 │   ├── live2d.min.js       # Cubism 2 Runtime
 │   ├── live2dcubismcore.min.js # Cubism 5 Core
@@ -91,7 +91,7 @@ npm run build:electron
 │   ├── *.mp4               # 视频背景
 │   └── 果体小祥爆改祥爹/    # Live2D 模型文件
 ├── .env.example            # API Key 模板
-├── .env                    # API Key（不提交到 git）
+├── .env                    # API Key
 └── electron/               # Electron 打包
 ```
 
