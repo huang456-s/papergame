@@ -1,0 +1,22 @@
+{
+  "appId": "com.papergame.app",
+  "productName": "PaperGame",
+  "directories": {
+    "output": "dist-exe"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "dir",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": null
+  },
+  "forceCodeSigning": false
+}

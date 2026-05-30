@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>PaperGame</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Noto Serif SC"', 'serif'],
+              sans: ['"Nunito"', 'sans-serif'],
+            },
+            colors: {
+              'gal-pink': '#FFC0CB',
+              'gal-pink-dark': '#FF9EB5',
+              'gal-blue': '#60A5FA',
+              'murasame-hair': '#A8D8EA',
+              'murasame-accent': '#FFD700',
+            },
+            animation: {
+              'float': 'float 6s ease-in-out infinite',
+              'fade-in': 'fadeIn 0.5s ease-out forwards',
+              'bounce-slow': 'bounce 3s infinite',
+              'jump-once': 'jump 0.3s ease-in-out',
+              'spin-slow': 'spin 3s linear infinite',
+              'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              jump: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-15px)' }
+              },
+              pulseGlow: {
+                '0%, 100%': { boxShadow: '0 0 5px rgba(255, 182, 193, 0.5)' },
+                '50%': { boxShadow: '0 0 20px rgba(255, 182, 193, 0.8)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        background-color: #000;
+        font-family: 'Noto Serif SC', serif;
+      }
+      
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(245, 222, 179, 0.3);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #D4A574 0%, #C49A6C 100%);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #C49A6C 0%, #B88A5C 100%);
+      }
+      
+      /* Galgame button hover effect */
+      .gal-button {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+      
+      .gal-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+      
+      .gal-button:hover::before {
+        left: 100%;
+      }
+      
+      .gal-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(196, 154, 108, 0.3);
+      }
+      
+      /* Menu item selection effect */
+      .menu-item {
+        position: relative;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .menu-item::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #D4A574, #FFD700);
+        transition: width 0.3s ease;
+      }
+      
+      .menu-item:hover::after,
+      .menu-item.active::after {
+        width: 100%;
+      }
+      
+      /* Glow effect for selected items */
+      .glow-effect {
+        animation: pulseGlow 2s ease-in-out infinite;
+      }
+      
+      /* Character image float animation */
+      @keyframes floatCharacter {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-10px) scale(1.02); }
+      }
+      
+      .character-float {
+        animation: floatCharacter 4s ease-in-out infinite;
+      }
+      
+      /* Loading spinner */
+      .spinner {
+        border: 4px solid rgba(212, 165, 116, 0.3);
+        border-top: 4px solid #D4A574;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      /* Video overlay gradient */
+      .video-overlay {
+        background: linear-gradient(
+          135deg,
+          rgba(245, 222, 179, 0.7) 0%,
+          rgba(255, 182, 193, 0.3) 50%,
+          rgba(245, 222, 179, 0.5) 100%
+        );
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="/live2d.min.js"></script>
+    <script src="/live2dcubismcore.min.js"></script>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
