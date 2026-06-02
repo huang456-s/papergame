@@ -118,3 +118,4 @@ npm run build:electron
 - AI 对话使用小米 MiMo V2.5 模型
 - Live2D 预览需要 Cubism 2 Runtime（已包含在 public/ 中）
 - 首次使用需在设置中配置 API Key
+由于一些文件太大装不放网盘了下https://1815597956.share.123865.com/123pan/TV3zVv-TDBwA?pwd=ns5Q# 提取码:ns5Q
